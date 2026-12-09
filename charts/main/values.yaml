@@ -141,20 +141,13 @@ tolcore:
     prefix: ""
   keys:
     nih: ""
-  elixir:
-    client:
-      id: ""
-      secret: ""
-    url:
-      redirect: ""
-    jwk: ""
   oidc:
     enabled: true
     client:
       id: ""
       secret: ""
     url:
-      auth: https://login.aai.lifescience-ri.eu/oidc/authorize
-      token: https://login.aai.lifescience-ri.eu/oidc/token
-      revoke: https://login.aai.lifescience-ri.eu/oidc/revoke
-      userinfo: https://login.aai.lifescience-ri.eu/oidc/userinfo
+      auth: ""
+      token: ""
+      revoke: ""
+      userinfo: ""
