@@ -12,6 +12,7 @@ import {
   RemoteTable,
   StatusMessage,
   Widgets,
+  env,
   httpClient,
   useZone,
   TsDataSource,
@@ -72,7 +73,11 @@ function MyTolids() {
 
   const getGoatTaxonInfo = (requestedId: string) => {
     let newSpeciesTaxonomyId = "";
-    httpClient().get('/taxon/' + requestedId, {})
+    httpClient().get(
+      env.QUASAR_BASE.url + env.QUASAR_BASE.apiPath + env.QUASAR_BASE.apiDataPath
+      + '/goat/taxon/' + requestedId,
+      {}
+    )
     .then((res: any) => {
       const relationships = res.data.data.relationships;
       newSpeciesTaxonomyId = relationships?.species?.data?.id || '';

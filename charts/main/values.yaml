@@ -102,48 +102,23 @@ tolcore:
     enabled: true
   schemaspy:
     enabled: false
-  apiv2:
-    fullname: "tolid-apiv2"
-    probe_url: '/api/v2/ui'
-    path: '/api/v2'
-    extra_env:
-      MAIL_USERNAME_SMTP: mail.username
-      MAIL_PASSWORD_SMTP: mail.password
-      MAIL_HOST: mail.host
-      MAIL_PORT: mail.port
-      MAIL_SENDER: mail.sender.address
-      MAIL_SENDER_NAME: mail.sender.name
-      MAIL_RECEIVER_REQUESTS_PENDING: mail.receiver.requests_pending
-      TOLID_URL: public_url.tolid
-      NIH_API_KEY: keys.nih
-      GOAT_URL: goat.url
-      GOAT_API_PATH: goat.api_path
   api:
     fullname: "tolid-api"
     probe_url: '/api/v3/system/healthz'
     path: '/api/v3'
     auth_path: '/auth'
     data_path: ''
+    dataspace: ''
     custom_path: ''
     system_path: '/system'
     auth_path: '/auth'
     extra_env:
-      MAIL_USERNAME_SMTP: mail.username
-      MAIL_PASSWORD_SMTP: mail.password
-      MAIL_HOST: mail.host
-      MAIL_PORT: mail.port
-      MAIL_SENDER: mail.sender.address
-      MAIL_SENDER_NAME: mail.sender.name
-      MAIL_RECEIVER_REQUESTS_PENDING: mail.receiver.requests_pending
-      TOLID_URL: public_url.tolid
       API_PATH: api.path
       API_DATA_PATH: api.data_path
+      API_DATASPACE: api.dataspace
       API_AUTH_PATH: api.auth_path
       API_CUSTOM_PATH: api.custom_path
       API_SYSTEM_PATH: api.system_path
-      API_AUTH_PATH: api.auth_path
-      GOAT_URL: goat.url
-      GOAT_API_PATH: goat.api_path
   flask:
     env: ""
   ui:
@@ -152,12 +127,9 @@ tolcore:
     extra_env:
       REACT_APP_API_PATH: api.path
       REACT_APP_API_DATA_PATH: api.data_path
+      REACT_APP_API_DATASPACE: api.dataspace
       REACT_APP_AUTH_API_DATA_PATH: api.auth_path
       REACT_APP_API_CUSTOM_PATH: api.custom_path
-      REACT_APP_PORTAL_URL: portal.url
-      REACT_APP_PORTAL_API_PATH: portal.api_path
-      REACT_APP_PORTAL_API_DATA_PATH: portal.api_data_path
-      REACT_APP_BOARDS_API_DATA_PATH: portal.boards_api_data_path
   backup:
     uri: ""
     access_key: ""
@@ -167,18 +139,6 @@ tolcore:
     schedule: ""
   restore:
     prefix: ""
-  mail:
-    username: ""
-    password: ""
-    host: ""
-    port: ""
-    sender:
-      address: ""
-      name: ""
-    receiver:
-      requests_pending: ""
-  public_url:
-    tolid: ""
   keys:
     nih: ""
   elixir:
@@ -188,14 +148,6 @@ tolcore:
     url:
       redirect: ""
     jwk: ""
-  portal:
-    url: https://portal.tol.sanger.ac.uk
-    api_path: /api/v1
-    api_data_path: /data
-    boards_api_data_path: /boards
-  goat:
-    url: https://goat.genomehubs.org
-    api_path: /api/v2
   oidc:
     enabled: true
     client:

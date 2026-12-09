@@ -13,7 +13,6 @@ from main.model import Base, UserMixin, main_models
 
 from tol.api_base import data_blueprint, system_blueprint
 from tol.core import core_data_object
-from tol.sources.goat import goat
 from tol.sql import Model, create_sql_datasource
 from tol.sql.auth import DbAuthBlueprint, db_auth_blueprint
 
@@ -47,7 +46,7 @@ def application(
     api_path = os.getenv('API_PATH', '/api/v3')
     api_data_path = os.getenv('API_DATA_PATH', '/data')
     api_system_path = os.getenv('API_SYSTEM_PATH', '/system')
-    api_auth_path = os.getenv('API_AUTH_PATH', '/auth')
+    api_auth_path = os.getenv('AUTH_API_DATA_PATH', '/auth')
     api_custom_path = os.getenv('API_CUSTOM_PATH', '/')
 
     if auth_bp is None:
@@ -74,11 +73,8 @@ def application(
     )
     core_data_object(sql_ds)
 
-    goat_ds = goat()
-
     data_bp = data_blueprint(
         sql_ds,
-        goat_ds,
         url_prefix=f'{api_path}{api_data_path}',
         auth_inspector=create_auth_inspector()
     )
@@ -86,7 +82,6 @@ def application(
 
     request_bp = request_blueprint(
         sql_ds,
-        goat_ds,
         url_prefix=f'{api_path}{api_custom_path}/request'
     )
     app.register_blueprint(request_bp)
