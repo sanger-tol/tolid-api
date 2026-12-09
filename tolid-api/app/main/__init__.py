@@ -13,6 +13,7 @@ from main.model import Base, UserMixin, main_models
 
 from tol.api_base import data_blueprint, system_blueprint
 from tol.core import core_data_object
+from tol.sources.goat import goat
 from tol.sql import Model, create_sql_datasource
 from tol.sql.auth import DbAuthBlueprint, db_auth_blueprint
 
@@ -82,6 +83,7 @@ def application(
 
     request_bp = request_blueprint(
         sql_ds,
+        goat(),
         url_prefix=f'{api_path}{api_custom_path}/request'
     )
     app.register_blueprint(request_bp)
